@@ -2,6 +2,7 @@ import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
 import '../models/category.dart';
+import 'db_schema.dart';
 
 /// Открытие БД SQLite, создание схемы и первоначальное заполнение.
 class DatabaseHelper {
@@ -23,21 +24,11 @@ class DatabaseHelper {
   }
 
   static Future<void> _create(Database db, int version) async {
-    await db.execute('''
-      CREATE TABLE categories(
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT NOT NULL UNIQUE,
-        is_default INTEGER NOT NULL DEFAULT 0)''');
-    await db.execute('''
-      CREATE TABLE expenses(
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        amount_kop INTEGER NOT NULL CHECK (amount_kop > 0),
-        category_id INTEGER NOT NULL REFERENCES categories(id),
-        date TEXT NOT NULL,
-        comment TEXT DEFAULT '')''');
-    await db.execute('CREATE INDEX idx_expenses_date ON expenses(date)');
-    await db.execute(
-        'CREATE INDEX idx_expenses_cat_date ON expenses(category_id, date)');
+    await db.execute(DbSchema.createCategories);
+    await db.execute(DbSchema.createExpenses);
+    for (final sql in DbSchema.indexes) {
+      await db.execute(sql);
+    }
 
     final batch = db.batch();
     for (final n in Category.defaultNames) {

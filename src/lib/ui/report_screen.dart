@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../services/exceptions.dart';
+import '../services/money_format.dart';
 import 'expense_controller.dart';
 import 'period_picker.dart';
 
@@ -14,12 +15,6 @@ class ReportScreen extends StatelessWidget {
     Colors.teal, Colors.orange, Colors.indigo, Colors.pink,
     Colors.green, Colors.brown, Colors.cyan, Colors.purple,
   ];
-
-  String _money(int kop) {
-    final rub = kop ~/ 100;
-    final rest = (kop % 100).toString().padLeft(2, '0');
-    return '$rub,$rest р';
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -53,12 +48,12 @@ class ReportScreen extends StatelessWidget {
                   leading: CircleAvatar(backgroundColor: _colors[i % _colors.length], radius: 8),
                   title: Text(r.items[i].category),
                   trailing: Text(
-                      '${_money(r.items[i].sumKop)}   ${r.items[i].percent.toStringAsFixed(1)} %'),
+                      '${MoneyFormat.format(r.items[i].sumKop)}   ${r.items[i].percent.toStringAsFixed(1)} %'),
                 ),
               const Divider(),
               ListTile(
                 title: const Text('Итого', style: TextStyle(fontWeight: FontWeight.bold)),
-                trailing: Text(_money(r.totalKop),
+                trailing: Text(MoneyFormat.format(r.totalKop),
                     style: const TextStyle(fontWeight: FontWeight.bold)),
               ),
               const SizedBox(height: 8),

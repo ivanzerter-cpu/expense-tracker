@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
+import '../services/money_format.dart';
 import 'expense_controller.dart';
 import 'expense_form_screen.dart';
 import 'period_picker.dart';
@@ -9,12 +10,6 @@ import 'period_picker.dart';
 /// Список расходов за период с фильтром по категории и итогом (ФТ-3).
 class ExpenseListScreen extends StatelessWidget {
   const ExpenseListScreen({super.key});
-
-  String _money(int kop) {
-    final rub = kop ~/ 100;
-    final rest = (kop % 100).toString().padLeft(2, '0');
-    return '$rub,$rest р';
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +55,7 @@ class ExpenseListScreen extends StatelessWidget {
                               ? null
                               : Text(e.comment,
                                   maxLines: 1, overflow: TextOverflow.ellipsis), // BUG-05
-                          trailing: Text(_money(e.amountKop),
+                          trailing: Text(MoneyFormat.format(e.amountKop),
                               style: const TextStyle(fontWeight: FontWeight.bold)),
                           onTap: () => Navigator.push(
                               context,
@@ -73,7 +68,7 @@ class ExpenseListScreen extends StatelessWidget {
         ListTile(
           tileColor: Theme.of(context).colorScheme.surfaceContainerHighest,
           title: const Text('Итого'),
-          trailing: Text(_money(c.total),
+          trailing: Text(MoneyFormat.format(c.total),
               style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
         ),
       ]),

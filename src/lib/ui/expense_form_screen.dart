@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../models/expense.dart';
 import '../services/exceptions.dart';
+import '../services/money_format.dart';
 import '../services/validator.dart';
 import 'expense_controller.dart';
 
@@ -31,9 +32,7 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
     super.initState();
     final e = widget.expense;
     _amountCtrl = TextEditingController(
-        text: e == null
-            ? ''
-            : '${e.amountKop ~/ 100},${(e.amountKop % 100).toString().padLeft(2, '0')}');
+        text: e == null ? '' : MoneyFormat.toInput(e.amountKop));
     _commentCtrl = TextEditingController(text: e?.comment ?? '');
     _categoryId = e?.categoryId;
     _date = e?.date ?? DateTime.now();

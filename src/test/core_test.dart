@@ -3,6 +3,7 @@ import 'package:expense_tracker/data/memory_repository.dart';
 import 'package:expense_tracker/models/expense.dart';
 import 'package:expense_tracker/services/exceptions.dart';
 import 'package:expense_tracker/services/expense_service.dart';
+import 'package:expense_tracker/services/money_format.dart';
 import 'package:expense_tracker/services/report_service.dart';
 import 'package:expense_tracker/services/validator.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -67,6 +68,11 @@ void main() {
     await s.add('20', 1, DateTime(2026, 11, 20));
     final l = await s.list(nov1, nov30);
     expect(l.map((e) => e.amountKop), [2000, 1000]);
+  });
+
+  group('MoneyFormat', () {
+    test('разделение разрядов', () => expect(MoneyFormat.format(450000), '4 500,00 р'));
+    test('сумма меньше рубля', () => expect(MoneyFormat.format(5), '0,05 р'));
   });
 
   test('CSV экранирует кавычки и точку с запятой', () {
