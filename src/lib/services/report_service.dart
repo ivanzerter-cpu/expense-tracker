@@ -46,23 +46,30 @@ class ReportService {
     return sums;
   }
 
-  /// Доли округляются до 0,1 %; последней категории достаётся остаток,
-  /// чтобы сумма долей всегда была ровно 100 % (BUG-02).
+  /// Доли с точностью 0,1 % по методу наибольших остатков: сумма долей
+  /// ровно 100 % (BUG-02), и ни одна доля не отличается от точной
+  /// больше чем на 0,1 % (BUG-07).
   static List<ReportItem> _toItems(
       Map<int, int> sums, Map<int, String> names, int total) {
     final sorted = sums.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
-    final items = <ReportItem>[];
-    var used = 0.0;
-    for (var i = 0; i < sorted.length; i++) {
-      final kv = sorted[i];
-      final pct = i == sorted.length - 1
-          ? 100 - used
-          : (kv.value * 1000 / total).roundToDouble() / 10;
-      used += pct;
-      items.add(ReportItem(
-          kv.key, names[kv.key] ?? Category.otherName, kv.value, pct));
+    if (total == 0) return [];
+    // Доли в десятых долях процента: 1000 = 100 %.
+    final exact = [for (final kv in sorted) kv.value * 1000 / total];
+    final tenths = [for (final e in exact) e.floor()];
+    var rest = 1000 - tenths.fold<int>(0, (a, b) => a + b);
+    final order = List.generate(sorted.length, (i) => i)
+      ..sort((a, b) =>
+          (exact[b] - tenths[b]).compareTo(exact[a] - tenths[a]));
+    for (final i in order) {
+      if (rest == 0) break;
+      tenths[i]++;
+      rest--;
     }
-    return items;
+    return [
+      for (var i = 0; i < sorted.length; i++)
+        ReportItem(sorted[i].key, names[sorted[i].key] ?? Category.otherName,
+            sorted[i].value, tenths[i] / 10),
+    ];
   }
 }

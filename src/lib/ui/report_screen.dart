@@ -35,7 +35,10 @@ class ReportScreen extends StatelessWidget {
                       PieChartSectionData(
                         value: r.items[i].sumKop.toDouble(),
                         color: _colors[i % _colors.length],
-                        title: '${r.items[i].percent.toStringAsFixed(0)}%',
+                        // Подписи только у секторов от 5 %, иначе они налезают друг на друга.
+                        title: r.items[i].percent >= 5
+                            ? '${r.items[i].percent.toStringAsFixed(0)}%'
+                            : '',
                         radius: 70,
                         titleStyle: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                       ),
@@ -48,7 +51,7 @@ class ReportScreen extends StatelessWidget {
                   leading: CircleAvatar(backgroundColor: _colors[i % _colors.length], radius: 8),
                   title: Text(r.items[i].category),
                   trailing: Text(
-                      '${MoneyFormat.format(r.items[i].sumKop)}   ${r.items[i].percent.toStringAsFixed(1)} %'),
+                      '${MoneyFormat.format(r.items[i].sumKop)}   ${r.items[i].percent.toStringAsFixed(1).replaceAll('.', ',')} %'),
                 ),
               const Divider(),
               ListTile(

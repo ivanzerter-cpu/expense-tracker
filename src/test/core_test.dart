@@ -47,6 +47,14 @@ void main() {
       expect(r.items.fold<double>(0, (s, i) => s + i.percent), closeTo(100, 0.001));
     });
 
+    test('малая доля округляется точно (BUG-07)', () async {
+      await exp.insert(Expense(amountKop: 912435, categoryId: 1, date: DateTime(2026, 11, 3)));
+      await exp.insert(Expense(amountKop: 12400, categoryId: 2, date: DateTime(2026, 11, 3)));
+      final r = await ReportService(exp, cat).buildReport(nov1, nov30);
+      expect(r.items.last.percent, closeTo(1.3, 0.001)); // 124 из 9248,35 = 1,34 %
+      expect(r.items.fold<double>(0, (s, i) => s + i.percent), closeTo(100, 0.001));
+    });
+
     test('пустой период', () async {
       final r = await ReportService(exp, cat)
           .buildReport(DateTime(2026, 1, 1), DateTime(2026, 1, 31));

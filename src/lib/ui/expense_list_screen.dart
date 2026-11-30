@@ -45,6 +45,8 @@ class ExpenseListScreen extends StatelessWidget {
                       child: Text('Расходов за период нет.\nНажмите «+», чтобы добавить.',
                           textAlign: TextAlign.center))
                   : ListView.builder(
+                      // Отступ снизу, чтобы последнюю запись не закрывала кнопка «+».
+                      padding: const EdgeInsets.only(bottom: 88),
                       itemCount: c.items.length,
                       itemBuilder: (_, i) {
                         final e = c.items[i];
@@ -65,13 +67,14 @@ class ExpenseListScreen extends StatelessWidget {
                       },
                     ),
         ),
-        ListTile(
-          tileColor: Theme.of(context).colorScheme.surfaceContainerHighest,
-          title: const Text('Итого'),
-          trailing: Text(MoneyFormat.format(c.total),
-              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-        ),
       ]),
+      // Итог в нижней панели: кнопка «+» располагается над ним и не перекрывает сумму (BUG-06).
+      bottomNavigationBar: ListTile(
+        tileColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+        title: const Text('Итого'),
+        trailing: Text(MoneyFormat.format(c.total),
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+      ),
     );
   }
 }

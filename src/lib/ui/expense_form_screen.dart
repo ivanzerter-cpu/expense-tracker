@@ -117,7 +117,7 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
           ),
           const SizedBox(height: 12),
           DropdownButtonFormField<int>(
-            value: _categoryId,
+            initialValue: _categoryId,
             decoration: const InputDecoration(labelText: 'Категория'),
             items: [
               for (final c in cats) DropdownMenuItem(value: c.id, child: Text(c.name)),

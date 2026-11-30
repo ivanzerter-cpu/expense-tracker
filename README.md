@@ -10,13 +10,19 @@
 
 ## Запуск
 
+Нужны Flutter 3.50+ и Android SDK. Путь к проекту не должен содержать кириллицу (ограничение Android Gradle Plugin).
+
 ```
 cd src
-flutter create . --platforms android
 flutter pub get
-flutter run
-flutter test
+flutter test                                  # 14 unit-тестов
+flutter run                                   # обычный запуск
+flutter run --dart-define=DEMO=true           # с демо-данными для защиты
+flutter test integration_test/perf_test.dart  # замер скорости SQLite на устройстве
+flutter build apk --release --split-per-abi
 ```
+
+Скриншоты: `docs/day6/screens/`. Проверка сборки на эмуляторе: `docs/release_check.md`.
 
 Документация: `docs/user_guide.md`, `docs/programmer_guide.md`.
 
@@ -48,6 +54,7 @@ project/
 | 10 | FASM: вывод сообщений, просмотр памяти | day10 |
 | 11 | FASM: вывод 16 бит, структура PE, отладка в x64dbg | day11 |
 | 12 | Учебный пример вируса: конспект, меры защиты | day12 |
+| - | Запуск на эмуляторе: исправления сборки, BUG-06 - BUG-08, скриншоты, замер скорости | v1.0.1 |
 
 ## Правила работы с Git
 
