@@ -8,6 +8,18 @@
 - Flutter (Dart), Android 8.0+
 - SQLite (пакет sqflite)
 
+## Запуск
+
+```
+cd src
+flutter create . --platforms android
+flutter pub get
+flutter run
+flutter test
+```
+
+Документация: `docs/user_guide.md`, `docs/programmer_guide.md`.
+
 ## Структура репозитория
 
 ```
@@ -31,6 +43,7 @@ project/
 | 5 | Обработка ошибок, индексы, экспорт в CSV | day5 |
 | 6 | Мобильный интерфейс: список, форма, категории, отчёт с диаграммой | day6 |
 | 7 | Тест-план, тест-кейсы, 11 unit-тестов, исправление дефектов | day7 |
+| 8 | Руководства пользователя и программиста, релиз v1.0 | day8, v1.0 |
 
 ## Правила работы с Git
 
