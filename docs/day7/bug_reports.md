@@ -1,6 +1,6 @@
 # День 7. Баг-репорты
 
-Окружение: Android Emulator Pixel 6, Android 13, сборка debug.
+Окружение: Android Emulator Medium Phone, Android 17, сборка debug.
 
 | ID | Серьёзность | Шаги | Ожидаемо | Фактически | Исправление |
 |---|---|---|---|---|---|

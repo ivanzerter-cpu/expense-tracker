@@ -2,7 +2,7 @@
 
 ## Технологии
 
-Flutter 3.24, Dart 3.5; `sqflite`, `path`, `path_provider`, `provider`, `fl_chart`, `intl`.
+Flutter 3.50, Dart 3.14; `sqflite`, `path`, `path_provider`, `provider`, `fl_chart`, `intl`.
 
 ## Структура
 
