@@ -10,6 +10,13 @@ import '../services/exceptions.dart';
 class CsvExporter {
   static const header = 'Дата;Категория;Сумма;Комментарий';
 
+  /// Экранирование поля по RFC 4180: кавычки удваиваются, поле с ; " или
+  /// переводом строки берётся в кавычки (BUG-03).
+  static String escape(String value) {
+    if (!value.contains(RegExp(r'[;"\r\n]'))) return value;
+    return '"${value.replaceAll('"', '""')}"';
+  }
+
   /// Текст CSV (отдельно от записи в файл, чтобы его можно было проверить тестом).
   static String build(List<Expense> items, Map<int, String> categories) {
     final sb = StringBuffer()..writeln(header);
@@ -17,9 +24,9 @@ class CsvExporter {
       final sum = (e.amountKop / 100).toStringAsFixed(2).replaceAll('.', ',');
       sb.writeln([
         Expense.dateKey(e.date),
-        categories[e.categoryId] ?? '',
+        escape(categories[e.categoryId] ?? ''),
         sum,
-        e.comment,
+        escape(e.comment),
       ].join(';'));
     }
     return sb.toString();

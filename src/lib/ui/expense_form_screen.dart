@@ -22,6 +22,7 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
   late final TextEditingController _commentCtrl;
   int? _categoryId;
   late DateTime _date;
+  bool _saving = false;
 
   bool get _isEdit => widget.expense != null;
 
@@ -58,7 +59,9 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
       .showSnackBar(SnackBar(content: Text(msg)));
 
   Future<void> _save() async {
-    if (!_formKey.currentState!.validate()) return;
+    // Защита от двойного нажатия (BUG-04).
+    if (_saving || !_formKey.currentState!.validate()) return;
+    setState(() => _saving = true);
     final c = context.read<ExpenseController>();
     try {
       if (_isEdit) {
@@ -73,6 +76,8 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
       _showError(e.message);
     } on DataException catch (e) {
       _showError(e.message);
+    } finally {
+      if (mounted) setState(() => _saving = false);
     }
   }
 
@@ -142,7 +147,9 @@ class _ExpenseFormScreenState extends State<ExpenseFormScreen> {
             maxLength: 100,
           ),
           const SizedBox(height: 16),
-          FilledButton(onPressed: _save, child: const Text('Сохранить')),
+          FilledButton(
+              onPressed: _saving ? null : _save,
+              child: Text(_saving ? 'Сохранение...' : 'Сохранить')),
           if (_isEdit) ...[
             const SizedBox(height: 8),
             OutlinedButton(onPressed: _delete, child: const Text('Удалить')),

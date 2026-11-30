@@ -56,7 +56,10 @@ class ExpenseListScreen extends StatelessWidget {
                         return ListTile(
                           leading: Text(dateFmt.format(e.date)),
                           title: Text(c.categoryName(e.categoryId)),
-                          subtitle: e.comment.isEmpty ? null : Text(e.comment),
+                          subtitle: e.comment.isEmpty
+                              ? null
+                              : Text(e.comment,
+                                  maxLines: 1, overflow: TextOverflow.ellipsis), // BUG-05
                           trailing: Text(_money(e.amountKop),
                               style: const TextStyle(fontWeight: FontWeight.bold)),
                           onTap: () => Navigator.push(
